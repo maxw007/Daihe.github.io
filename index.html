@@ -1,67 +1,38 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Мои ссылки</title>
+<title>My links</title>
 <style>
+  :root {
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.75);
+    --line: rgba(255, 255, 255, 0.28);
+    --card: rgba(255, 255, 255, 0.10);
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     display: flex;
     justify-content: center;
-    align-items: center;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #1f1c2c, #928dab);
-    color: #fff;
+
+    /* Purple background.
+       If you add a file named bg.jpg next to index.html, it shows under the purple tint.
+       Without bg.jpg you just get a purple gradient. */
+    background-color: #5b21b6;
+    background-image:
+      linear-gradient(rgba(76, 29, 149, 0.70), rgba(46, 16, 101, 0.85)),
+      url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
   }
-  .card {
+  .wrap {
     width: 100%;
     max-width: 420px;
-    padding: 32px 20px;
-    text-align: center;
+    padding: 48px 24px 40px;
   }
-  .avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    background: #fff3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    margin: 0 auto 16px;
-  }
-  h1 { margin: 0 0 6px; font-size: 24px; }
-  p { margin: 0 0 28px; opacity: .8; }
-  a.link {
-    display: block;
-    padding: 16px;
-    margin-bottom: 14px;
-    border-radius: 14px;
-    background: #ffffff22;
-    backdrop-filter: blur(6px);
-    color: #fff;
-    text-decoration: none;
-    font-size: 17px;
-    font-weight: 600;
-    transition: transform .15s, background .15s;
-  }
-  a.link:hover, a.link:active { transform: scale(1.03); background: #ffffff38; }
-</style>
-</head>
-<body>
-  <div class="card">
-    <div class="avatar">👋</div>
-    <h1>Твоё имя</h1>
-    <p>Я в соцсетях</p>
-
-    <a class="link" href="https://t.me/ТВОЙ_НИК">Telegram</a>
-    <a class="link" href="https://instagram.com/ТВОЙ_НИК">Instagram</a>
-    <a class="link" href="https://vk.com/ТВОЙ_НИК">VK</a>
-    <a class="link" href="https://youtube.com/@ТВОЙ_НИК">YouTube</a>
-    <a class="link" href="https://tiktok.com/@ТВОЙ_НИК">TikTok</a>
-  </div>
-</body>
-</html>
