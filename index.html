@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My links</title>
+<style>
+  :root {
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.78);
+    --line: rgba(255, 255, 255, 0.28);
+    --card: rgba(0, 0, 0, 0.35);
+
+    /* Wave direction: 45deg = diagonal, 90deg = vertical, 0deg = horizontal */
+    --angle: 45deg;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    background: #000;
+    overflow-x: hidden;
+  }
+
+  /* ===== Background: rotated waves (black, white lines, dark purple) ===== */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #0a0314;
+  }
+  .waves {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200vmax;
+    height: 200vmax;
+    transform: translate(-50%, -50%) rotate(var(--angle));
+  }
+  .waves svg { width: 100%; height: 100%; display: block; }
+  .w { animation: drift 40s linear infinite; }
+  .w2 { animation-duration: 55s; animation-direction: reverse; }
+  .w3 { animation-duration: 34s; }
+  .w4 { animation-duration: 62s; animation-direction: reverse; }
+  .w5 { animation-duration: 46s; }
+  .w6 { animation-duration: 70s; animation-direction: reverse; }
+  @keyframes drift { to { transform: translateX(-300px); } }
+  @media (prefers-reduced-motion: reduce) { .w { animation: none; } }
+
+  /* ===== Content ===== */
+  .wrap {
+    width: 100%;
+    max-width: 420px;
+    padding: 48px 24px 40px;
+  }
+  .lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 32px;
+    font-size: 13px;
+  }
+  .lang button {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .lang button.active {
+    color: #000;
+    background: #fff;
+    border-color: #fff;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .bio {
+    margin: 0 0 36px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .links { display: flex; flex-direction: column; gap: 12px; }
+  a.link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  a.link:hover, a.link:active {
+    border-color: #fff;
+    background: rgba(76, 29, 149, 0.45);
+    transform: translateY(-1px);
+  }
+  a.link small { color: var(--muted); font-size: 13px; }
+  .lang-text { display: none; }
+  .lang-text.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="waves">
+      <svg viewBox="0 0 1200 1200" preserveAspectRatio="none">
+        <rect width="1200" height="1200" fill="#12062b"/>
+
+        <g class="w w1">
+          <path d="M-300 250 Q-225 205 -150 250 T0 250 T150 250 T300 250 T450 250 T600 250 T750 250 T900 250 T1050 250 T1200 250 T1350 250 T1500 250 L1500 1400 L-300 1400 Z"
+                fill="#1a0838" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+        </g>
+        <g class="w w2">
+          <path d="M-300 380 Q-225 320 -150 380 T0 380 T150 380 T300 380 T450 380 T600 380 T750 380 T900 380 T1050 380 T1200 380 T1350 380 T1500 380 L1500 1400 L-300 1400 Z"
+                fill="#000000"/>
+        </g>
+        <g class="w w3">
+          <path d="M-300 510 Q-225 460 -150 510 T0 510 T150 510 T300 510 T450 510 T600 510 T750 510 T900 510 T1050 510 T1200 510 T1350 510 T1500 510 L1500 1400 L-300 1400 Z"
+                fill="#2e1065" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        </g>
+        <g class="w w4">
+          <path d="M-300 640 Q-225 570 -150 640 T0 640 T150 640 T300 640 T450 640 T600 640 T750 640 T900 640 T1050 640 T1200 640 T1350 640 T1500 640 L1500 1400 L-300 1400 Z"
+                fill="#000000" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+        </g>
+        <g class="w w5">
+          <path d="M-300 770 Q-225 715 -150 770 T0 770 T150 770 T300 770 T450 770 T600 770 T750 770 T900 770 T1050 770 T1200 770 T1350 770 T1500 770 L1500 1400 L-300 1400 Z"
+                fill="#3b1580"/>
+        </g>
+        <g class="w w6">
+          <path d="M-300 900 Q-225 840 -150 900 T0 900 T150 900 T300 900 T450 900 T600 900 T750 900 T900 900 T1050 900 T1200 900 T1350 900 T1500 900 L1500 1400 L-300 1400 Z"
+                fill="#000000" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="lang">
+      <button class="active" data-lang="en">EN</button>
+      <button data-lang="pl">PL</button>
+    </div>
+
+    <!-- ===== ENGLISH ===== -->
+    <div class="lang-text show" id="en">
+      <h1>Your Name</h1>
+      <p class="bio">
+        Write a few words about yourself here in English.
+      </p>
+    </div>
+
+    <!-- ===== POLSKI ===== -->
+    <div class="lang-text" id="pl">
+      <h1>Twoje Imię</h1>
+      <p class="bio">
+        Napisz tutaj kilka słów o sobie po polsku.
+      </p>
+    </div>
+
+    <!-- ===== LINKS ===== -->
+    <div class="links">
+      <a class="link" href="https://instagram.com/INSTAGRAM_1">
+        Instagram <small>@INSTAGRAM_1</small>
+      </a>
+      <a class="link" href="https://instagram.com/INSTAGRAM_2">
+        Instagram <small>@INSTAGRAM_2</small>
+      </a>
+      <a class="link" href="https://t.me/TELEGRAM_CHANNEL">
+        Telegram channel <small>@TELEGRAM_CHANNEL</small>
+      </a>
+      <a class="link" href="https://tiktok.com/@TIKTOK_NAME">
+        TikTok <small>@TIKTOK_NAME</small>
+      </a>
+    </div>
+
+  </div>
+
+<script>
+  var buttons = document.querySelectorAll('.lang button');
+  var blocks = document.querySelectorAll('.lang-text');
+
+  function setLang(l) {
+    buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === l); });
+    blocks.forEach(function (t) { t.classList.toggle('show', t.id === l); });
+    document.documentElement.lang = l;
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+
+  // Auto-pick Polish if the browser is set to Polish
+  if ((navigator.language || '').toLowerCase().indexOf('pl') === 0) setLang('pl');
+</script>
+</body>
+</html>
